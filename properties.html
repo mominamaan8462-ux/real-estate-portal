@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Browse properties available for buying and renting.">
+
+    <title>Available Properties | Real Estate Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>RealEstate</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <!-- Properties Section -->
+    <main class="properties-section">
+
+        <h2>Available Properties</h2>
+
+        <!-- Search and Filter -->
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="citySearch"
+                placeholder="Search by city"
+                maxlength="100"
+            >
+
+            <select id="propertyType">
+                <option value="">All Properties</option>
+                <option value="Buy">Buy</option>
+                <option value="Rent">Rent</option>
+            </select>
+
+            <button type="button" id="searchBtn">
+                Search
+            </button>
+
+        </div>
+
+        <!-- Property List -->
+        <div id="propertyList">
+            <p>Loading properties...</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Real Estate Portal. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="js/properties.js"></script>
+
+</body>
+</html>
