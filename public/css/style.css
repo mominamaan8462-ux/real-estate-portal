@@ -1,0 +1,586 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================
+   HEADER AND NAVIGATION
+========================= */
+
+header {
+    background: #16324f;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header .container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #ffc857;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 380px;
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #16324f, #326789);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box {
+    max-width: 850px;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.search-box input,
+.search-box select {
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    min-width: 200px;
+    flex: 1;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    background: #ffc857;
+    color: #16324f;
+    font-weight: bold;
+}
+
+.search-box button:hover {
+    background: #f0b638;
+}
+
+/* =========================
+   PROPERTY SECTION
+========================= */
+
+.properties-section {
+    padding: 55px 6%;
+    min-height: 250px;
+}
+
+.properties-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: #16324f;
+}
+
+.properties-section > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+#propertyList,
+#myPropertyList,
+#adminPropertyList {
+    color: #666;
+}
+
+/* =========================
+   PROPERTY CARDS
+========================= */
+
+.property-card {
+    background: white;
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e9ef;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.11);
+}
+
+.property-card h3 {
+    color: #16324f;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.property-card p {
+    margin: 6px 0;
+    color: #555;
+}
+
+.property-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   PROPERTY DETAILS
+========================= */
+
+.property-detail-card {
+    background: white;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.property-detail-card h2 {
+    text-align: left;
+    color: #16324f;
+    margin-bottom: 15px;
+}
+
+.property-detail-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.property-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.property-gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.property-detail-price {
+    color: #1c7c54;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* =========================
+   STATUS LABELS
+========================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fff1c9;
+    color: #805b00;
+}
+
+.status-approved {
+    background: #d9f5e5;
+    color: #17643a;
+}
+
+.status-rejected {
+    background: #ffe0e0;
+    color: #a12828;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button,
+.btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    display: inline-block;
+    transition: background 0.2s ease;
+}
+
+.btn {
+    background: #16324f;
+    color: white;
+}
+
+.btn:hover {
+    background: #245477;
+}
+
+.edit-btn {
+    background: #ffc857;
+    color: #16324f;
+}
+
+.delete-btn {
+    background: #d9534f;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #f0b638;
+}
+
+.delete-btn:hover {
+    background: #bd3834;
+}
+
+/* =========================
+   LOGIN, REGISTER AND FORMS
+========================= */
+
+.auth-section {
+    min-height: 75vh;
+    padding: 45px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #16324f;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-card label {
+    font-weight: bold;
+    color: #333;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3dc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.auth-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+    outline: none;
+    border-color: #326789;
+    box-shadow: 0 0 0 2px rgba(50, 103, 137, 0.12);
+}
+
+.auth-card form button {
+    margin-top: 10px;
+    background: #16324f;
+    color: white;
+}
+
+.auth-card form button:hover {
+    background: #245477;
+}
+
+.auth-card > a {
+    display: inline-block;
+    margin-top: 18px;
+    color: #326789;
+}
+
+#message {
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-section {
+    padding: 45px 6%;
+}
+
+.dashboard-info {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-info h2 {
+    color: #16324f;
+    margin-bottom: 15px;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #16324f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .properties-section {
+        padding: 40px 4%;
+    }
+
+    .property-detail-card {
+        padding: 20px;
+    }
+
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 15px;
+    }
+
+    .header .container {
+        flex-direction: column;
+    }
+
+    header h2 {
+        font-size: 23px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box select,
+    .search-box button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .properties-section {
+        padding: 35px 15px;
+    }
+
+    .properties-section h2 {
+        font-size: 24px;
+    }
+
+    .auth-card {
+        padding: 22px 17px;
+    }
+
+    .property-card {
+        padding: 17px;
+    }
+
+    .property-actions {
+        flex-direction: column;
+    }
+
+    .property-actions button,
+    .property-actions a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-actions button,
+    .dashboard-actions a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .property-detail-card {
+        padding: 16px;
+    }
+
+    .property-detail-card h2 {
+        font-size: 22px;
+    }
+
+    .property-detail-price {
+        font-size: 22px;
+    }
+
+    .property-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .property-gallery img {
+        height: 220px;
+    }
+
+}

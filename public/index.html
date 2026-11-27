@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Find properties for buying and renting with Real Estate Portal.">
+
+    <title>Real Estate Portal | Buy & Rent Properties</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>RealEstate</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Find Your Dream Property</h1>
+
+            <p>
+                Discover the perfect property for buying or renting.
+            </p>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="citySearch"
+                    placeholder="Enter city name"
+                    maxlength="100"
+                >
+
+                <select id="propertyType">
+                    <option value="">Buy or Rent</option>
+                    <option value="Buy">Buy</option>
+                    <option value="Rent">Rent</option>
+                </select>
+
+                <button type="button" id="searchBtn">
+                    Search Properties
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Latest Properties -->
+        <section id="properties" class="properties-section">
+
+            <h2>Latest Properties</h2>
+
+            <div id="propertyList">
+                <p>Properties will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Real Estate Portal. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
