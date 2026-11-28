@@ -4,7 +4,6 @@ const myPropertyList = document.getElementById("myPropertyList");
 const token = localStorage.getItem("token");
 const userData = localStorage.getItem("user");
 
-
 // ================================
 // CHECK LOGIN AND OWNER ROLE
 // ================================
@@ -41,7 +40,6 @@ if (!token || !currentUser || !currentUser.id) {
 
 }
 
-
 // ================================
 // LOAD OWNER PROPERTIES
 // ================================
@@ -58,25 +56,19 @@ async function loadMyProperties() {
     try {
 
         const response = await fetch("/api/properties/my", {
-
             method: "GET",
-
             headers: {
                 "Authorization": "Bearer " + token
             }
-
         });
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-
             throw new Error(
                 data.message || "Unable to load your properties."
             );
-
         }
-
 
         if (
             !Array.isArray(data.properties) ||
@@ -87,9 +79,7 @@ async function loadMyProperties() {
                 "<p>You have not added any properties yet.</p>";
 
             return;
-
         }
-
 
         myPropertyList.innerHTML = data.properties.map(property => {
 
@@ -97,7 +87,6 @@ async function loadMyProperties() {
             const price = Number(property.price);
 
             return `
-
                 <div class="property-card">
 
                     <h3>${escapeHTML(property.title)}</h3>
@@ -141,11 +130,9 @@ async function loadMyProperties() {
                     </div>
 
                 </div>
-
             `;
 
         }).join("");
-
 
     } catch (error) {
 
@@ -155,9 +142,7 @@ async function loadMyProperties() {
             error.message || "Server connection failed. Please try again.";
 
     }
-
 }
-
 
 // ================================
 // EDIT PROPERTY
@@ -166,18 +151,12 @@ async function loadMyProperties() {
 function editProperty(id) {
 
     if (!Number.isInteger(id) || id <= 0) {
-
         alert("Invalid property ID.");
-
         return;
-
     }
 
-    window.location.href =
-        `edit-property.html?id=${id}`;
-
+    window.location.href = `edit-property.html?id=${id}`;
 }
-
 
 // ================================
 // DELETE PROPERTY
@@ -186,13 +165,9 @@ function editProperty(id) {
 async function deleteProperty(id) {
 
     if (!Number.isInteger(id) || id <= 0) {
-
         alert("Invalid property ID.");
-
         return;
-
     }
-
 
     const confirmDelete = confirm(
         "Are you sure you want to delete this property?"
@@ -202,50 +177,38 @@ async function deleteProperty(id) {
         return;
     }
 
-
     try {
 
         const response = await fetch(
             `/api/properties/${id}`,
             {
-
                 method: "DELETE",
-
                 headers: {
                     "Authorization": "Bearer " + token
                 }
-
             }
         );
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-
             throw new Error(
                 data.message || "Unable to delete property."
             );
-
         }
-
 
         alert("Property deleted successfully!");
 
         await loadMyProperties();
 
-
     } catch (error) {
 
         console.error("Delete Property Error:", error);
 
-        alert(
-            error.message || "Server connection failed."
-        );
+        alert(error.message || "Server connection failed.");
 
     }
-
 }
-
 
 // ================================
 // HTML SECURITY
