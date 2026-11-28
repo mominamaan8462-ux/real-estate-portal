@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Create your property owner account on Real Estate Portal.">
+
+    <title>Register | Real Estate Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>RealEstate</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <!-- Registration Section -->
+    <main class="auth-section">
+
+        <div class="auth-card">
+
+            <h2>Create Your Account</h2>
+
+            <form id="registerForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter Full Name"
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter Email Address"
+                    maxlength="150"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter Phone Number"
+                    minlength="7"
+                    maxlength="20"
+                    autocomplete="tel"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create Password (Minimum 8 Characters)"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <select id="role" required>
+                    <option value="">Select Account Type</option>
+                    <option value="owner">Property Owner</option>
+                </select>
+
+                <button type="submit">
+                    Register
+                </button>
+
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Login Here</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Real Estate Portal. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>
